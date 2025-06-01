@@ -94,4 +94,21 @@ This tutorial will make systems inherit from the `System` type.
 
 > If you intend to use the `System` node type in system creation, you can drag out the `script_templates` directory from the cloned repository so that Godot can recognize the template.
 
-### Input
+### Input System
+
+We will start by creating a new script called `input_system.gd` of type `System`, and we will give it the class name `InputSystem`. 
+
+> If you used the System Framework template, you would see a large comment block on the top of the script. I have taken the liberty to exclude them in this tutorial.
+
+You will then create a new archetype containing the `input-receiver` component.
+
+```GDScript
+class_name InputSystem extends System
+
+# I heavily encourage you to change the names of your archetype definitions to be more specific.
+var receivers := Archetype.new(["input-receiver"])
+```
+
+### Character Motion System
+
+### Character Spawning System
