@@ -16,7 +16,7 @@ There may be errors when the scripts initially get imported, this is because you
 
 ## Creating the autoloads
 
-Go to `Project > Project Settings > Globals` to add the Entities, Components, and Systems scripts as autoloads. `monitor.gd` is optional.
+Go to `Project > Project Settings > Globals` to add the Entities, Components, and Systems scripts as autoloads. `monitor.gd` is optional, but provides quick and dirty information on resources used and the state of the ECS wrapper.
 
 These can be found in `godot-ecs-wrapper/scripts/base/autoload/`
 
@@ -32,11 +32,16 @@ We are now ready to start writing game logic.
 
 # Creating a game
 
-For this tutorial, we are going to throw together a very rudimentary top-down character. To do this, we are going to need components.
-
-Component creation is as simple as making a script and a scene resource. For this example, we are going to make a component from a custom script, a component from an existing node type, and a component that is intended to be a child of an existing component node.
+For this tutorial, we are going to throw together a very rudimentary top-down character.
 
 ## Creating the components
+
+Component creation is as simple as making a script and/or a scene resource. For this example, we are going to make three component:
+- One that uses a custom script.
+- One that uses a built-in Godot type.
+- One that is meant to be a child of a component.
+
+### Input Receiver Component
 
 We will start with the Input Receiver component. This will be in charge of telling the world that our entity wants to receive player input, as well as storing the received input values.
 
@@ -56,6 +61,8 @@ Next, we need to make a scene resource of this script. We will do this by creati
 
 ![image](https://github.com/user-attachments/assets/2635430e-332c-49aa-8c4f-cc4fa0ca5480)
 
+### Character Body Component
+
 Now that we have input, we are going to need a `CharacterBody2D` to control. For this example, we won't need to make a new script for the component, we will just need to make a scene for it.
 
 In your component directory, create a new scene of type `CharacterBody2D`. I have called it "character-body.tscn".
@@ -64,8 +71,27 @@ The newly created scene will throw a warning because it doesn't have a collision
 
 ![image](https://github.com/user-attachments/assets/55e69bd9-1a36-4bd2-9a58-8f160efa1c24)
 
+### Sprite Component
+
 Finally, create a new scene of type `Sprite2D` in your component directory. This will be our child component. I have called mine "sprite.tscn" and made the sprite the default `icon.svg` picture, because it's funny.
 
 ![image](https://github.com/user-attachments/assets/b21f43b4-2fe7-4ff8-bda1-e68f0242accf)
 
 We are now able to start making systems.
+
+## Writing our systems
+
+For this tutorial, we will be making three systems:
+- One for gathering input and relaying it to `InputReceiverComponents`
+
+- One for moving our character.
+
+- One for spawning characters.
+
+When creating systems, you can either make them of type `Node`, or type `System`. The `System` type comes with an empty, annotated template for systems, and can allow you to write logic that runs on all your systems if you so choose. Figured it would be nice to have. 
+
+This tutorial will make systems inherit from the `System` type.
+
+> If you intend to use the `System` node type in system creation, you can drag out the `script_templates` directory from the cloned repository so that Godot can recognize the template.
+
+### Input
