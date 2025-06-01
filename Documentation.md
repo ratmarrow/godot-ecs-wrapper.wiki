@@ -1,9 +1,9 @@
 Documentation of all the scripts/classes contained in the wrapper.
 
-## Entities
+# Entities
 The Entities class is auto-loaded on game start. It contains logic for creating, removing, and manipulating entities.
 
-### **Functions**
+## **Functions**
 
 - `create_entity() -> int` 
 
@@ -33,7 +33,7 @@ The Entities class is auto-loaded on game start. It contains logic for creating,
 
     > Returns the entire entity stack.
 
-### **Signals**
+## **Signals**
 
 - `entities_updated`
 
@@ -41,10 +41,10 @@ The Entities class is auto-loaded on game start. It contains logic for creating,
 
 ***
 
-## Components
+# Components
 The components class is auto-loaded on game start. It contains back-end logic that isn't really supposed to be used in game creation.
 
-### **Functions**
+## **Functions**
 
 - `_load_components(path: String) -> void`
 
@@ -58,7 +58,7 @@ The components class is auto-loaded on game start. It contains back-end logic th
     
     > Back-end function that instantiates the node tree for the specified component. Can optionally be parented to an existing component node tree. Returns the instantiated node.
 
-### **Signals**
+## **Signals**
 
 - `components_loaded`
 
@@ -66,11 +66,11 @@ The components class is auto-loaded on game start. It contains back-end logic th
 
 ***
 
-## Systems
+# Systems
 
 The systems class is auto-loaded at game start. It is there for developers to ensure systems are activated safely.
 
-### **Functions**
+## **Functions**
 
 - `_initialize_systems() -> void`
 
@@ -78,11 +78,11 @@ The systems class is auto-loaded at game start. It is there for developers to en
 
 ***
 
-## Archetype
+# Archetype
 
 The archetype class is an object that can be created at runtime. An archetype contains references to entities that match its component list.
 
-### **Functions**
+## **Functions**
 
 - `get_entities() -> Array[int]`
     
