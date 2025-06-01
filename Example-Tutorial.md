@@ -17,3 +17,5 @@ Go to `Project > Project Settings > Globals` to add the Entities, Components, an
 These can be found in `godot-ecs-wrapper/scripts/base/autoload/`
 
 ![image](https://github.com/user-attachments/assets/3f419305-87c9-4f1e-b745-fe150483f3ab)
+
+You are now ready to start making game logic.
