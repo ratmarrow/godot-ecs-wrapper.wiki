@@ -92,7 +92,7 @@ When creating systems, you can either make them of type `Node`, or type `System`
 
 This tutorial will make systems inherit from the `System` type.
 
-> If you intend to use the `System` node type in system creation, you can drag out the `script_templates` directory from the cloned repository so that Godot can recognize the template.
+> If you intend to use the `System` node type in system creation, you can drag out the `script_templates` directory from the cloned repository into `res://` so that Godot can recognize the template.
 
 ### Input System
 
@@ -106,9 +106,38 @@ You will then create a new archetype containing the `input-receiver` component.
 class_name InputSystem extends System
 
 # I heavily encourage you to change the names of your archetype definitions to be more specific.
+# Components are represented as `StringName`, so you can compare using an identical `String`.
 var receivers := Archetype.new(["input-receiver"])
 ```
 
+From here, we will establish our input gathering loop. We will start with creating a simple input vector from Godot's built-in keybindings.
+
+```GDScript
+func _physics_process(_delta: float) -> void:
+	# We will collect the input outside of the entity loop
+	# so we don't recalculate it for every single input receiver in world.
+	var input := Input.get_vector("ui_left", "ui_right", "ui_down", "ui_up")
+``` 
+
+And after this, we will make our loop.
+
+```
+func _physics_process(_delta: float) -> void:
+	# We will collect the input outside of the entity loop
+	# so we don't recalculate it for every single input receiver in world.
+	var input := Input.get_vector("ui_left", "ui_right", "ui_down", "ui_up")
+	
+	for ent in receivers.get_entities():
+		# You don't HAVE to cast the type explicitly, I just prefer it for code completion.
+		var c_receiver = Entities.get_components(ent)["input-receiver"] as InputReceiverComponent
+		
+		c_receiver.direction = input
+```
+
 ### Character Motion System
+
+Create a system as you have previously, and call this one `CharacterMotionSystem`.
+
+Define an archetype that looks for the previously created `input-receiver` and `character-body` components.
 
 ### Character Spawning System
