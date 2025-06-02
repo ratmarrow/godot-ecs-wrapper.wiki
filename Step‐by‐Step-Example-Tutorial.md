@@ -136,8 +136,76 @@ func _physics_process(_delta: float) -> void:
 
 ### Character Motion System
 
-Create a system as you have previously, and call this one `CharacterMotionSystem`.
+Create a system script as you have previously, call it `character_motion_system.gd`, and give it the class name `CharacterMotionSystem`.
 
 Define an archetype that looks for the previously created `input-receiver` and `character-body` components.
 
+```GDScript
+class_name CharacterMotionSystem extends System
+
+var characters := Archetype.new(["input-receiver", "character-body"])
+```
+
+In `_physics_process`, create an entity loop that grabs references to the necessary components.
+
+```GDScript
+func _physics_process(delta: float) -> void:
+	for ent in characters.get_entities():
+		var components := Entities.get_components(ent)
+		var input = components["input-receiver"] as InputReceiverComponent
+		var body = components["character-body"] as CharacterBody2D
+```
+
+From here, we can now apply our motion.
+
+```GDScript
+func _physics_process(delta: float) -> void:
+	for ent in characters.get_entities():
+		# To avoid writing `Entities.get_components(ent)[""]` everytime, 
+		# we can just cache the list and access it directly.
+		var components := Entities.get_components(ent)
+		
+		var c_input = components["input-receiver"] as InputReceiverComponent
+		var c_body = components["character-body"] as CharacterBody2D
+		
+		c_body.velocity = c_input.direction * 500
+		
+		c_body.move_and_slide()
+```
+
 ### Character Spawning System
+
+Obviously, our entities can't move around if they don't exist, so we have to make a system to spawn in entities.
+
+Do the same song and dance as the previous two systems, name this one `spawner_system.gd`, and give it the class name `SpawnerSystem`.
+
+```GDScript
+class_name SpawnerSystem extends System
+```
+
+For this particular system, we can actually remove the predefined archetype, as this system doesn't care about the entities in the world.
+
+In `_physics_process`, we will check if the player hits the `"ui_accept"` bind, and construct an entity if the bind is pressed.
+
+```GDScript
+func _physics_process(delta: float) -> void:
+	if Input.is_action_just_pressed("ui_accept"):
+		# Create a blank entity.
+		var ent : int = Entities.create_entity()
+		
+		# Add a character body to the entity, and cache it so we can attach a sprite component as a child of the body.
+		var body = Entities.add_component("character-body", ent) as CharacterBody2D
+		
+		# Add a sprite to the entity, and cache it so we can randomize the color.
+		#
+		# We pass the body component into the function so the wrapper knows to instantiate
+		# the sprite as a child of the body.
+		var sprite = Entities.add_component("sprite", ent, body) as Sprite2D
+		
+		# Add an input receiver to the entity. 
+		# We don't have to cache it because we don't need to do anything else with it.
+		Entities.add_component("input-receiver", ent)
+		
+		# Randomize the new sprite's tint.
+		sprite.modulate = Color(randf_range(0, 1), randf_range(0, 1), randf_range(0, 1))
+```
