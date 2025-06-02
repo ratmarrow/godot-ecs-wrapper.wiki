@@ -125,7 +125,7 @@ And after this, we will make our loop.
 func _physics_process(_delta: float) -> void:
 	# We will collect the input outside of the entity loop
 	# so we don't recalculate it for every single input receiver in world.
-	var input := Input.get_vector("ui_left", "ui_right", "ui_down", "ui_up")
+	var input := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	
 	for ent in receivers.get_entities():
 		# You don't HAVE to cast the type explicitly, I just prefer it for code completion.
@@ -209,3 +209,37 @@ func _physics_process(delta: float) -> void:
 		# Randomize the new sprite's tint.
 		sprite.modulate = Color(randf_range(0, 1), randf_range(0, 1), randf_range(0, 1))
 ```
+
+Now that we have created all our systems, it's time to instantiate them to make the game playable and close out this tutorial.
+
+## Initializing our systems
+
+Initializing a system can be done in a single line of code inside of the Systems autoload.
+
+Inside of the Systems `_initialize_systems` function, you can simply write `add_child(SystemClassHere.new())`.
+
+For our example project, we need to initialize `InputSystem`, `CharacterMotionSystem`, and `SpawnerSystem` as such:
+
+```GDScript
+func _initialize_systems() -> void:
+	print("Signal 'components_loaded' received. Initializing systems...")
+	if systems_initialized == true: return
+	
+	# System instancing goes here.
+	add_child(InputSystem.new())
+	add_child(CharacterMotionSystem.new())
+	add_child(SpawnerSystem.new())
+	
+	systems_initialized = true
+	print("Systems initialized!")
+```
+
+Now, you should be able to run the game, press ENTER and spawn in a bunch of `icon.svg` that are all controllable.
+
+![image](https://github.com/user-attachments/assets/02658dad-28d7-43c5-a51f-20341bf87b4d)
+
+# Conclusion
+
+Now you should have all the knowledge needed to make games using the Godot ECS Wrapper! There will be a little more overhead, but the benefits of such a structure will (hopefully) shine through.
+
+Happy coding!
