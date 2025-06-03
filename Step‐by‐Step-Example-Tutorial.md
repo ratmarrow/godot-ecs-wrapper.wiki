@@ -14,7 +14,7 @@ git clone https://github.com/ratmarrow/godot-ecs-wrapper.git
 
 There may be errors when the scripts initially get imported, this is because you have to set up the three core autoloads.
 
-## Creating the autoloads
+## Setting up the autoloads
 
 Go to `Project > Project Settings > Globals` to add the Entities, Components, and Systems scripts as autoloads. `monitor.gd` is optional, but provides quick and dirty information on resources used and the state of the ECS wrapper.
 
@@ -24,11 +24,11 @@ These can be found in `godot-ecs-wrapper/scripts/base/autoload/`
 
 ## Create component directory
 
-Next, you want to create a directory where your component scene resources will be stored. ***This is necessary so the Components autoload can preload the component.***
+Next, you want to create the directory where your component scene resources will be stored. ***This is necessary so the Components autoload can preload the components on game launch.***
 
-The Components autoload automatically looks inside `res://godot-ecs-wrapper/node_trees/components` for scene resources. So if you don't want to change the path string, create that directory. 
+The Components autoload automatically looks for a `res://components` directory. You can change this by going into `godot-ecs-wrapper/scripts/autoload/components.gd` and replacing the path passed to `_load_components`.
 
-We are now ready to start writing game logic.
+After all these steps have been achieved, we are now ready to start writing game logic.
 
 # Creating a game
 
