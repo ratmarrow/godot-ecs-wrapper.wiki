@@ -121,7 +121,7 @@ func _physics_process(_delta: float) -> void:
 
 And after this, we will make our loop.
 
-```
+```GDScript
 func _physics_process(_delta: float) -> void:
 	# We will collect the input outside of the entity loop
 	# so we don't recalculate it for every single input receiver in world.
